@@ -1,0 +1,9 @@
+*.mjs text eol=lf
+*.ps1 text eol=crlf
+*.json text eol=lf
+*.md -text
+*.html -text
+*.png binary
+*.patch -text
+*.diff -text
+docs/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

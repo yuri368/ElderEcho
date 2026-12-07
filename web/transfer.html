@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ElderEcho · 个人 MOD 迁移</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/transfer.css">
+</head>
+<body class="transfer-page">
+  <main class="transfer-window" id="transferWindow">
+    <header class="transfer-titlebar titlebar">
+      <div class="traffic" aria-hidden="true"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+      <div class="transfer-brand"><span class="transfer-logo" data-icon="leaf"></span><strong>ElderEcho</strong></div>
+      <span class="title-divider"></span><span class="transfer-window-title">个人 MOD 迁移</span>
+    </header>
+    <section class="transfer-content">
+      <div class="transfer-modebar">
+        <div class="transfer-tabs" role="tablist" aria-label="迁移操作">
+          <button class="mode-tab active" id="exportTab" role="tab" aria-selected="true" aria-controls="transferPanel"><span data-icon="upload"></span>导出</button>
+          <button class="mode-tab" id="importTab" role="tab" aria-selected="false" aria-controls="transferPanel"><span data-icon="download"></span>导入</button>
+        </div>
+        <span class="profile-summary notranslate" id="profileSummary" translate="no">正在读取当前配置…</span>
+        <button class="help-button" id="scopeHelp" aria-label="导出与导入说明" title="导出与导入说明"><span data-icon="info"></span></button>
+      </div>
+      <section class="transfer-card path-card" id="transferPanel" role="tabpanel" aria-labelledby="exportTab">
+        <div class="path-row">
+          <label for="packagePath" id="packagePathLabel">导出到</label>
+          <input class="notranslate" translate="no" id="packagePath" autocomplete="off" spellcheck="false" placeholder="选择临时存放目录">
+          <button class="secondary browse-button" id="choosePackage"><span data-icon="folder"></span>选择目录</button>
+        </div>
+        <div class="source-line">
+          <span id="sourceLabel">来源 MOD</span>
+          <span class="path-caption notranslate" id="modsPath" translate="no"></span>
+          <span class="source-prefix"><span id="prefixCaption">个人前缀</span> <strong class="notranslate" id="prefixLabel" translate="no">—</strong></span>
+        </div>
+      </section>
+      <details class="transfer-card visual-options" id="visualOptions">
+        <summary><span data-icon="image"></span><span>附带 ENB / ReShade 配置与预设</span><span class="visual-selection" id="visualSelection">未选择</span><span data-icon="down"></span></summary>
+        <div class="visual-body">
+          <div class="visual-controls">
+            <label><input type="checkbox" id="visualEnb" data-visual="enb">ENB 配置</label>
+            <label><input type="checkbox" id="visualReshade" data-visual="reshade">ReShade 预设</label>
+            <label><input type="checkbox" id="visualResources" data-visual="resources">关联资源</label>
+            <span class="flex-spacer"></span><button class="text-button" id="visualFiles">查看文件</button>
+          </div>
+          <div class="path-row">
+            <label for="visualGameDir" id="visualGameLabel">来源游戏目录</label>
+            <input class="notranslate" translate="no" id="visualGameDir" autocomplete="off" spellcheck="false" placeholder="选择包含画面配置的游戏目录">
+            <button class="secondary browse-button" id="chooseVisualGame"><span data-icon="folder"></span>选择目录</button>
+          </div>
+          <p class="visual-note" id="visualNote" role="status">选择游戏目录后，可查看候选文件并增删迁移范围。</p>
+        </div>
+      </details>
+      <section class="transfer-card transfer-list-card" aria-label="个人 MOD 清单" aria-busy="false" id="previewCard">
+        <div class="list-toolbar">
+          <strong id="listTitle">导出内容</strong>
+          <div class="list-search"><span data-icon="search"></span><input id="listQuery" aria-label="搜索 MOD 或分隔符" placeholder="搜索 MOD 或分隔符…" autocomplete="off"></div>
+          <span class="list-count" id="listCount"></span>
+        </div>
+        <div class="import-notice" id="importNotice" hidden><span data-icon="info"></span><span>全部禁用 · 整体置于最高优先级</span></div>
+        <div class="preview-warning" id="previewWarning" hidden><span id="warningText"></span><button class="text-button" id="previewDetails">查看详情</button></div>
+        <div class="table-heading" id="tableHeading"></div>
+        <div class="transfer-list" id="transferList" tabindex="0" aria-label="分组 MOD 列表"></div>
+        <div class="config-strip"><span data-icon="file"></span><span id="configCopy">四份 Profile 原始配置</span><button class="text-button" id="profileFiles" disabled>查看</button><span class="flex-spacer"></span><span id="sizeSummary"></span></div>
+      </section>
+    </section>
+    <footer class="transfer-footer">
+      <span class="preview-note" id="transferStageNote"><span data-icon="info"></span>个人 MOD 复制迁移</span>
+      <div class="export-progress" id="exportProgress" hidden role="status" aria-live="polite">
+        <div><span id="exportPhase"></span><span id="exportCounts"></span></div>
+        <progress id="exportProgressBar" max="1" aria-label="导出进度"></progress>
+        <span class="export-current notranslate" id="exportCurrentFile" translate="no"></span>
+      </div>
+      <span class="operation-note" id="operationNote" role="status">正在读取当前配置…</span>
+      <button class="text-button" id="viewExportResult" hidden>查看结果</button>
+      <button class="secondary" id="cancelExport" hidden>取消导出</button>
+      <button class="secondary icon-button" id="refreshPreview" aria-label="刷新预览" title="刷新预览"><span data-icon="refresh"></span><span class="refresh-copy">刷新预览</span></button>
+      <button class="primary transfer-primary" id="startExport"><span data-icon="upload"></span><span>开始导出</span></button>
+      <button class="primary transfer-primary" id="startImport" hidden><span data-icon="download"></span><span>开始导入</span></button>
+    </footer>
+  </main>
+  <dialog class="transfer-dialog" id="transferDialog" aria-labelledby="dialogHeading">
+    <div class="transfer-dialog-head"><h2 id="dialogHeading"></h2><button class="icon-button" id="closeModal" aria-label="关闭对话框"><span data-icon="close"></span></button></div>
+    <div class="transfer-dialog-body" id="modalBody"></div>
+    <div class="transfer-dialog-footer">
+      <div class="export-result-actions" id="exportResultActions" hidden><button class="secondary" id="openExportFolder"><span data-icon="folder"></span>打开导出文件夹</button><button class="primary" id="previewExportedPackage">在导入页查看</button></div>
+      <div class="export-result-actions" id="importResultActions" hidden><button class="secondary" id="openImportFolder"><span data-icon="folder"></span>打开导入记录文件夹</button><button class="primary" id="viewImportedMods">在工作台查看</button></div>
+      <div class="export-result-actions" id="importConfirmActions" hidden><button class="secondary" id="returnImport">返回</button><button class="primary" id="confirmImport">确认导入</button></div>
+      <button class="secondary" id="dismissModal">关闭</button>
+    </div>
+  </dialog>
+  <div class="transfer-toast" id="transferToast" role="status" hidden></div>
+  <script type="module" src="/transfer.mjs"></script>
+</body>
+</html>

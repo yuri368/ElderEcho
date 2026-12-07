@@ -1,0 +1,15 @@
+{
+  "name": "elderecho-next",
+  "version": "0.1.0-dev",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <23 || >=24"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "desktop": "pwsh -NoLogo -NoProfile -File tools/Start-Desktop.ps1",
+    "desktop:build": "pwsh -NoLogo -NoProfile -File tools/Build-Desktop.ps1",
+    "cli": "node src/cli.mjs"
+  }
+}
